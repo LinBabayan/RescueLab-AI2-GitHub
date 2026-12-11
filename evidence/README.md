@@ -26,7 +26,7 @@ The execution produced the following results:
 | Total reward | 96.0 |
 | n8n HTTP response | 200 |
 
-![Final LLM and RL demonstration](llm_rl_final_demonstration.png)
+![Final LLM and RL demonstration](llm_rl_final_demonstration.jpg)
 
 *Figure 1. End-to-end mission execution demonstrating natural-language interpretation, Q-learning navigation, and successful HTTP communication with n8n.*
 
@@ -42,7 +42,7 @@ The workflow consists of three nodes:
 
 During the final demonstration, all three nodes executed successfully, and the workflow returned HTTP status code 200.
 
-![Successful n8n workflow execution](n8n_successful_execution.png)
+![Successful n8n workflow execution](n8n_successful_execution.jpg)
 
 *Figure 2. Successful execution of the three-node n8n reporting workflow, with all nodes indicating successful completion.*
 
