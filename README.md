@@ -38,10 +38,10 @@ The five-seed comparison is preserved in [`previous_five_seed_summary.csv`](resu
 
 ## Part 2 — language interpretation evaluation
 
-| Interpreter | Number of cases | Accuracy |
-|---|---:|---:|
-| baseline | 1.0 | 6 | 0.00011666666666666667 |
-| llm | 0.75 | 7 | 1.1738166666666665 |
+| Interpreter | Test cases | Accuracy | Accepted missions |
+|---|---:|---:|---:|
+| Rule-based baseline | 12 | 100% | 6 |
+| Qwen3 1.7B | 12 | 75% | 7 |
 
 See [`parser_evaluation.csv`](results/part2/parser_evaluation.csv) for individual instructions, rejections and timings. This small fixed test set is not evidence of general language understanding. The notebook may also contain earlier baseline and OpenAI API cells; the final live demonstration uses a **local Qwen3 1.7B model through Ollama**, with a later notebook cell overriding the OpenAI parser.
 
