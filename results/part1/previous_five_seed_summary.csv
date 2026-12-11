@@ -1,0 +1,7 @@
+algorithm,exploration,success_rate,mean_reward,std_reward,mean_steps_success,mean_hazards
+monte_carlo,epsilon_greedy,0.0,17.48,25.49,,0.6
+monte_carlo,softmax,0.0,29.48,2.3,,0.6
+q_learning,epsilon_greedy,1.0,95.88,1.12,45.6,1.0
+q_learning,softmax,0.6,65.88,34.77,68.67,1.0
+sarsa,epsilon_greedy,1.0,95.64,3.01,51.8,0.8
+sarsa,softmax,1.0,91.96,1.18,65.2,1.0

@@ -1,0 +1,4 @@
+mission,success,steps,reference_steps,reward,hazard_visits,blocked_actions,remaining_energy
+Rescue A,True,28,24,74.4,0,4,52
+Rescue B,True,32,28,73.6,0,2,48
+Rescue A and B,True,45,32,96.0,1,11,31

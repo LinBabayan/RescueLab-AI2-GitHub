@@ -1,0 +1,9 @@
+Mission: Rescue A and B
+Instruction: Rescue A and B and return to base
+Interpreter: baseline
+Outcome: completed
+Steps: 45 (reference 32)
+Energy used: 49 of 80
+Hazard visits: 1
+Blocked actions: 11
+Total reward: 96.0

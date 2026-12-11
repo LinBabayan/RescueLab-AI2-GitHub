@@ -1,0 +1,80 @@
+{
+  "name": "RescueLab — mission result reporting",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rescuelab-mission-report",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "86e6ec9d-e0f8-4e9c-af2c-1a6d373f8aa3",
+      "name": "Receive mission result",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -340,
+        200
+      ],
+      "webhookId": "7651111c-9c4b-4f2b-baf6-aed4d8aafed0"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// take the finished rescue result from the python coordinator\nconst input = $input.first().json;\nconst body = input.body ?? input;\nconst nav = body.navigation;\nif (!nav || typeof nav.mission !== 'number' || typeof nav.steps !== 'number' || typeof nav.success !== 'boolean') {\n  return [{json: {accepted: false, error: 'Missing or invalid navigation result'}}];\n}\n\n// use the measured fields and do not invent a mission outcome\nconst safe = (value) => String(value ?? '');\nconst summary = [\n  `Mission: ${safe(nav.mission_name)}`,\n  `Outcome: ${nav.success ? 'completed' : 'failed'}`,\n  `Steps: ${safe(nav.steps)}`,\n  `Energy used: ${safe(nav.energy_used)}`,\n  `Hazard visits: ${safe(nav.hazard_visits)}`,\n  `Reward: ${safe(nav.reward)}`,\n].join('\\n');\n\nreturn [{json: {\n  accepted: true,\n  received_at: new Date().toISOString(),\n  instruction: safe(body.instruction),\n  parser: safe(body.parser),\n  status: safe(body.status),\n  report: summary,\n  navigation: nav\n}}];"
+      },
+      "id": "f8a1a5d7-0068-4172-8170-644d66d8865c",
+      "name": "Format mission report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      },
+      "id": "3c8af382-c670-40f3-bfc2-56f62ead81fd",
+      "name": "Return report",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        180,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Receive mission result": {
+      "main": [
+        [
+          {
+            "node": "Format mission report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format mission report": {
+      "main": [
+        [
+          {
+            "node": "Return report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "tags": []
+}

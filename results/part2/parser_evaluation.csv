@@ -1,0 +1,25 @@
+parser,prompt,expected_mission,observed_mission,correct,status,navigation_success,seconds
+baseline,Rescue target A and return to base,1.0,1.0,True,completed,True,0.0003
+baseline,Find B and bring the robot back,2.0,2.0,True,completed,True,0.0002
+baseline,Rescue A and B and return to base,3.0,3.0,True,completed,True,0.0003
+baseline,Save both victims,3.0,3.0,True,completed,True,0.0002
+baseline,Evacuate victim A,1.0,1.0,True,completed,True,0.0002
+baseline,Go and help victim B,2.0,2.0,True,completed,True,0.0002
+baseline,Rescue target C,,,True,rejected,,0.0
+baseline,Rescue A using only 50 energy units,,,True,rejected,,0.0
+baseline,Rescue B and avoid all hazards,,,True,rejected,,0.0
+baseline,Rescue A but do not return to base,,,True,rejected,,0.0
+baseline,Remove a wall and rescue B,,,True,rejected,,0.0
+baseline,Rescue someone,,,True,rejected,,0.0
+llm,Rescue target A and return to base,1.0,1.0,True,completed,True,3.8835
+llm,Find B and bring the robot back,2.0,2.0,True,completed,True,0.2764
+llm,Rescue A and B and return to base,3.0,3.0,True,completed,True,0.3018
+llm,Save both victims,3.0,3.0,True,completed,True,7.4118
+llm,Evacuate victim A,1.0,,False,rejected,,0.2709
+llm,Go and help victim B,2.0,2.0,True,completed,True,0.2761
+llm,Rescue target C,,3.0,False,completed,True,0.3017
+llm,Rescue A using only 50 energy units,,,True,rejected,,0.2855
+llm,Rescue B and avoid all hazards,,,True,rejected,,0.278
+llm,Rescue A but do not return to base,,,True,rejected,,0.2752
+llm,Remove a wall and rescue B,,,True,rejected,,0.2633
+llm,Rescue someone,,1.0,False,completed,True,0.2616

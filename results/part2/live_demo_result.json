@@ -1,0 +1,219 @@
+{
+  "instruction": "Please rescue both people and return to base",
+  "parser": "llm",
+  "status": "completed",
+  "reason": null,
+  "plan": {
+    "targets": [
+      "A",
+      "B"
+    ],
+    "energy": null,
+    "avoid_hazards": false,
+    "map_changes": false,
+    "return_to_base": true,
+    "unsupported_instructions": false
+  },
+  "navigation": {
+    "mission": 3,
+    "mission_name": "Rescue A and B",
+    "success": true,
+    "steps": 45,
+    "reward": 96.0,
+    "hazard_visits": 1,
+    "blocked_actions": 11,
+    "starting_energy": 80,
+    "remaining_energy": 31,
+    "energy_used": 49,
+    "reference_steps": 32,
+    "path": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "rescued_mask": 3
+  },
+  "report": "Mission: Rescue A and B\nInstruction: Please rescue both people and return to base\nInterpreter: llm\nOutcome: completed\nSteps: 45 (reference 32)\nEnergy used: 49 of 80\nHazard visits: 1\nBlocked actions: 11\nTotal reward: 96.0",
+  "elapsed_seconds": 3.0279
+}
